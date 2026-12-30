@@ -1,0 +1,120 @@
+"""Missões e minigames do diário, com a meta que marca cada um."""
+
+from __future__ import annotations
+
+from .rota_base import ficha
+
+NOTA_META = (
+    "O troféu Conqueror pede a meta de cada item. O Minigame Maniac aparece em uma fonte "
+    "como jogar uma vez e em outra como bater a meta. Batendo a meta os dois saem."
+)
+
+TT = "Twilight Town"
+OC = "Olympus Coliseum"
+AW = "100 Acre Wood"
+AT = "Atlantica"
+
+MISSOES = [
+    ficha("ms-mail", "Mail Delivery", "Quadro da Market Street: Station Heights", grupo=TT, meta="14 segundos",
+          como=["De skate, aperte Triangle ao passar por cada pessoa. A sexta entrega é o pássaro no ar."]),
+    ficha("ms-cargo", "Cargo Climb", "Quadro da Market Street: Station Heights", grupo=TT, meta="15 segundos",
+          como=["Tire as habilidades que aumentam combo e equipe Negative Combo. Cada fecho empurra mais o carrinho."]),
+    ficha("ms-grandstander", "Grandstander", "Quadro da Market Street: Station Heights", grupo=TT, meta="100 pontos",
+          como=["O contrário do anterior: equipe tudo que aumenta combo, no chão e no ar."]),
+    ficha("ms-poster", "Poster Duty", "Quadro da Market Street: Tram Common", grupo=TT, meta="30 segundos",
+          exige="High Jump LV3, Aerial Dodge LV3 e Glide LV3",
+          como=["Pule, plane até o primeiro cartaz à frente e encadeie os outros com Aerial Dodge e Glide, sem tocar no chão."]),
+    ficha("ms-bumble", "Bumble Buster", "Quadro da Market Street: Tram Common", grupo=TT, meta="10 segundos",
+          exige="Magnega e Thundaga", como=["Magnega junta as abelhas. Thundaga duas ou três vezes acaba com elas."]),
+    ficha("ms-junk", "Junk Sweep", "Quadro da Market Street: Tram Common", grupo=TT, meta="Menos de 6 golpes",
+          como=["Tire habilidades de combo, equipe Negative Combo e acerte vários pedaços no mesmo golpe."]),
+    ficha("ms-rave", "SB Street Rave", "Menina ao lado da loja do Wantz, em Station Heights", grupo=TT, meta="1.000 pontos",
+          como=["São cinco quedas. Encadeie manobras e trilhos antes de tocar o chão."]),
+    ficha("ms-hayner", "The Struggle: Hayner", "Quadro da Sandlot", grupo=TT, meta="Vencer por 100 orbes ou mais",
+          como=["Combo inteiro, junte as orbes, repita.", "Vencer dez vezes libera o próximo adversário."],
+          nota="As fontes divergem na ordem: Hayner, Setzer, Seifer ou Hayner, Seifer, Setzer. Siga o que o quadro oferecer."),
+    ficha("ms-setzer", "The Struggle: Setzer", "Quadro da Sandlot", grupo=TT, meta="Vencer por 150 orbes ou mais",
+          como=["Não bata na guarda dele. Espere o golpe e entre.", "Vencer Setzer aqui, como Sora, também garante a ficha dele no diário (Professor)."]),
+    ficha("ms-seifer", "The Struggle: Seifer", "Quadro da Sandlot", grupo=TT, meta="Vencer com as 200 orbes",
+          como=["Mesma ideia do Struggle Champion: junte tudo, inclusive as que ele derruba longe."]),
+    ficha("ms-freestyle", "SB Freestyle", "Scrooge, no Marketplace", grupo="Hollow Bastion", meta="200 pontos",
+          como=["Sem relógio. Faça manobras à vontade."]),
+    ficha("ms-sephiroth", "Meet Sephiroth", "Dark Depths e Marketplace", grupo="Hollow Bastion", meta="Fechar a história de Cloud e Sephiroth",
+          como=["Vença Sephiroth, fale com Cloud no Marketplace e volte ao Dark Depths."]),
+    ficha("ms-phil-treino", "Phil's Training: Practice Mode", "Phil, em Coliseum Gates", grupo=OC, meta="Entrar uma vez",
+          como=["Começar e sair já conta."]),
+    ficha("ms-phil-maniac", "Phil's Training: Maniac Mode", "Phil, em Coliseum Gates", grupo=OC, meta="Entrar uma vez",
+          como=["Sai junto com a meta de 1.000 pontos."]),
+    ficha("ms-phil-1000", "Phil's Training: Maniac, pontos", "Phil, em Coliseum Gates", grupo=OC, meta="1.000 pontos",
+          como=["O pote só quebra no fecho do combo. Tire habilidades de combo e equipe Negative Combo.", "Magnet Burst puxa vários de uma vez."]),
+    ficha("ms-time", "SB Time Attack", "Will Turner, no Rampart", grupo="Port Royal", meta="40 segundos",
+          como=["Alguns marcadores ficam no alto. Decore o caminho em uma volta de treino."]),
+    ficha("ms-sand", "SB Sand Slider", "Peddler, na Peddler's Shop", grupo="Agrabah", meta="10 marcadores",
+          como=["Passe por dez marcadores antes do tempo acabar."]),
+    ficha("ms-carpet", "Magic Carpet", "Chave no bloco da Ruined Chamber", grupo="Agrabah", meta="65 pontos",
+          como=["Cada Heartless vale 1 ponto. Negative Combo acelera, e quanto mais rápido você mata, mais aparecem."]),
+    ficha("ms-workshop", "SB Workshop Rave", "Lock, em Yuletide Hill", grupo="Halloween Town", meta="1.000 pontos",
+          como=["Pule na parede que solta presentes e aperte Square sem parar.",
+                "Continue até 5.000 pontos: é o jeito mais fácil do troféu Pro Skater."]),
+    ficha("ms-gift", "Gift Wrapping", "Elfo da Wrapping Room", grupo="Halloween Town", meta="150 pontos",
+          como=["Atire sem economizar. Acerte Lock, Shock e Barrel para eles ficarem tontos."]),
+    ficha("ms-cycle", "Light Cycle", "Terminal que leva ao Game Grid", grupo="Space Paranoids", meta="30 pontos",
+          como=["Investida com Square apontando para o inimigo. Cuidado com as paredes."]),
+    ficha("ms-piglet", "A Blustery Rescue", "Piglet, em Piglet's House", grupo=AW, meta="18.000 pontos",
+          como=["Quebre os potes pequenos, entre em todo redemoinho e não perca Pooh das costas."]),
+    ficha("ms-rabbit", "Hunny Slider", "Rabbit, em Rabbit's House", grupo=AW, meta="8.000 pontos",
+          como=["Sem Pooh nas costas você não pontua. Use Gopher quando ele aparecer."]),
+    ficha("ms-kanga", "Balloon Bounce", "Tigger, em Kanga's House", grupo=AW, meta="2.000 pontos",
+          como=["Os balões do alto valem mais. Suba até o gigante."]),
+    ficha("ms-caverna", "The Expotition", "Kanga, em The Spooky Cave", grupo=AW, meta="90 segundos",
+          como=["Mantenha o grupo junto e limpe as abelhas assim que aparecerem."]),
+    ficha("ms-hunny", "The Hunny Pot", "Pooh, em Starry Hill", grupo=AW, meta="8.000 pontos",
+          como=["Solte o pote com o medidor de força no máximo."]),
+    ficha("ms-at-1", "Swim This Way", "Orbe em Atlantica", grupo=AT, meta="Tocar de novo",
+          como=["Depois de fechar o capítulo, escolha a música de novo. Duas fontes dizem que começar e sair já marca. Confira no diário antes de ir embora."]),
+    ficha("ms-at-2", "Part of Your World", "Orbe em Atlantica", grupo=AT, meta="Tocar de novo"),
+    ficha("ms-at-3", "Under the Sea", "Orbe em Atlantica", grupo=AT, meta="Tocar de novo"),
+    ficha("ms-at-4", "Ursula's Revenge", "Orbe em Atlantica", grupo=AT, meta="Tocar de novo"),
+    ficha("ms-at-5", "A New Day is Dawning", "Orbe em Atlantica", grupo=AT, meta="Tocar de novo"),
+]
+
+COPA = "Copas"
+COPAS = [
+    ficha("cp-pp", "Pain and Panic Cup", "Underworld Entrance, com Panic", grupo=COPA, meta="2.000 pontos",
+          quando="Depois de Timeless River.", exige="Sem Drive. Limits gastam menos MP",
+          premio="Troféu Rookie", como=["Magnet e Thunder em sequência fazem os pontos. Reflect na rodada 10, contra Leon e Yuffie."]),
+    ficha("cp-cerberus", "Cerberus Cup", "Underworld Entrance, com Panic", grupo=COPA, meta="1.300 pontos",
+          quando="Depois das primeiras visitas de Agrabah, Halloween Town e Pride Lands.", exige="Sora sozinho, com relógio. Drive liberado",
+          premio="Troféu Novice Hero", nota="Duas fontes pedem 1.000 e uma pede 1.300. Mire em 1.300.",
+          como=["Final Form com Magnet e Thunder. Contra Cerberus, Wisdom Form com Thunder."]),
+    ficha("cp-titan", "Titan Cup", "Underworld Entrance, com Panic", grupo=COPA, meta="5.000 pontos",
+          quando="Depois da segunda visita ao Coliseum.", exige="Sora sozinho, sem Drive, com um limite de pontos de dano que não volta. Summon liberado",
+          premio="Troféu Artisan Hero", nota="As fontes dizem 300 ou 500 pontos de dano. Jogue como se fossem 300.",
+          como=["Chame Stitch a cada rodada até 5.000 pontos. Depois disso gaste o Limit dele."]),
+    ficha("cp-destino", "Goddess of Fate Cup", "Underworld Entrance, com Panic", grupo=COPA, meta="3.000 pontos",
+          quando="Depois das três copas e da primeira luta com Xemnas no castelo.", premio="Troféu True Hero, Fatal Crest e 1 Orichalcum+",
+          como=["Peter Pan na rodada 1 para fazer pontos. O resto é passar com cuidado."]),
+    ficha("cp-pp-p", "Pain and Panic Paradox Cup", "Hades' Chamber, com Hades", grupo=COPA, meta="2.500 pontos",
+          quando="Depois da Goddess of Fate Cup.", premio="Troféu Coliseum Competitor", exige="Sem Drive",
+          nota="Uma fonte aceita 2.000. Mire em 2.500.", como=["Magnet, Thunder e Finishing Leap."]),
+    ficha("cp-cerberus-p", "Cerberus Paradox Cup", "Hades' Chamber, com Hades", grupo=COPA, meta="1.300 pontos",
+          quando="Depois da Goddess of Fate Cup.", exige="Valor, Wisdom, Limit e Master no LV5", premio="Troféu Coliseum Star",
+          como=["Final Form com Magnet para pontuar, depois Thunder."]),
+    ficha("cp-titan-p", "Titan Paradox Cup", "Hades' Chamber, com Hades", grupo=COPA, meta="10.000 pontos",
+          quando="Depois da Goddess of Fate Cup.", exige="Summon Gauge no LV5", premio="Troféu Hero of the Coliseum",
+          como=["Stitch a cada rodada até 10.000. Peter Pan nas rodadas 4 e 9."]),
+    ficha("cp-hades-p", "Hades Paradox Cup", "Hades' Chamber, com Hades", grupo=COPA, meta="15.000 pontos",
+          quando="Depois de todas as outras copas e da segunda visita a Space Paranoids.",
+          exige="Todas as formas no LV7 e Summon Gauge no LV7", premio="Troféu Coliseum Champion",
+          nota="Uma fonte dispensa a Limit Form. Leve todas no LV7 e não há risco.",
+          como=[
+              "São 50 rodadas seguidas. Separe um bom tempo, com Elixirs em Sora e Ethers nos aliados. A regra muda a cada dez.",
+              "1 a 10: tudo liberado.",
+              "11 a 20: Sora sozinho, sem Drive, com limite de dano. Magnet, Stitch e Thunder. Chefes nas rodadas 15 e 20.",
+              "21 a 30: sem Drive, Limits mais baratos. Trinity Limit, Whirli-Goof e Duck Flare. A rodada 24 é só Bulky Vendor: respire ali.",
+              "31 a 40: Drive liberado, com 10 minutos no relógio para as dez. Final Form com Magnet e Fire. Na 38, Sorcerer não leva dano de magia.",
+              "41 a 50: Sora sozinho, sem Summon, e a única forma é a Limit. Na 44, comece já com Reflect.",
+              "Feche os 15.000 pontos até a rodada 47: é a última que dá pontos. A 45 repete a batalha dos 1000 Heartless por um minuto e rende bem com Snag e Sparkle Ray.",
+              "A 48 é Cerberus, a 49 junta Leon, Cloud, Yuffie e Tifa, e a 50 é Hades, com Hercules do seu lado.",
+          ]),
+]
