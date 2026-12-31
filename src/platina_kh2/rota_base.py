@@ -1,7 +1,7 @@
 """Forma de uma parada da rota.
 
 Cada parada lista o que dá para fazer NAQUELA visita. Baú, peça, luta,
-cogumelo, missão e troféu entram por id: o texto e a foto moram nas listas
+cogumelo, missão, forma, Limit e troféu entram por id: o texto e a foto moram nas listas
 próprias, e a caixa marcada é a mesma nas outras abas.
 """
 
@@ -22,7 +22,8 @@ def baus(prefixo: str, *partes) -> list[str]:
 
 def parada(id: str, fase: str, titulo: str, objetivo: str, *, avisos=(), passos=(),
            chefes=(), ganha=(), baus=(), pecas=(), lutas=(), cogumelos=(),
-           missoes=(), gummi=(), trofeus=()) -> dict:
+           missoes=(), gummi=(), trofeus=(), roxas=(), formas=(), summons=(),
+           limites=(), orichalcum=(), puzzles=()) -> dict:
     return {
         "id": id, "fase": fase, "titulo": titulo, "objetivo": objetivo,
         "avisos": list(avisos),        # (tipo, texto)
@@ -32,6 +33,8 @@ def parada(id: str, fase: str, titulo: str, objetivo: str, *, avisos=(), passos=
         "baus": list(baus), "pecas": list(pecas), "lutas": list(lutas),
         "cogumelos": list(cogumelos), "missoes": list(missoes),
         "gummi": list(gummi), "trofeus": list(trofeus),
+        "roxas": list(roxas), "formas": list(formas), "summons": list(summons),
+        "limites": list(limites), "orichalcum": list(orichalcum), "puzzles": list(puzzles),
     }
 
 

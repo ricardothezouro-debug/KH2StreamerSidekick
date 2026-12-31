@@ -9,7 +9,8 @@ POR_ID: dict[str, dict] = {p["id"]: p for p in PARADAS}
 FASES: list[str] = list(dict.fromkeys(p["fase"] for p in PARADAS))
 
 # Listas de cada parada que apontam para itens com caixa própria.
-LISTAS = ("baus", "pecas", "lutas", "cogumelos", "missoes", "gummi", "trofeus")
+LISTAS = ("roxas", "baus", "pecas", "formas", "summons", "limites", "lutas", "cogumelos", "missoes",
+          "gummi", "orichalcum", "puzzles", "trofeus")
 
 
 def parada_de(item_id: str) -> dict | None:

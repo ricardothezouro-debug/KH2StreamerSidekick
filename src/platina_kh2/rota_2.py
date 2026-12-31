@@ -48,7 +48,7 @@ PARADAS = [
         "hb-3", F2, "Hollow Bastion: Battle of 1000 Heartless",
         "A maior batalha da história. Traga Ethers e Hi-Potions.",
         avisos=[
-            ("critical", "Não use Drive contra Demyx. Contra membros da Organization a chance de virar Antiform sobe, e ela não se cura."),
+            ("critical", "Contra a Organization a chance de Antiform sobe muito, e ela não se cura. Só use Drive contra Demyx com Donald ou Goofy caído, que trava a Antiform. Com os dois de pé, lute sem Drive."),
             ("atencao", "Depois da batalha, volte à Restoration Site, fale com Yuna no Postern e abra o baú da Gull Wing. Ela aumenta a EXP e serve até o nível 99."),
             ("dica", "O buraco no Postern é a entrada da Cavern of Remembrance. É cedo demais para ela."),
         ],
@@ -63,6 +63,7 @@ PARADAS = [
         ],
         ganha=["Blizzara", "Cura", "Armor Slot +1", "Gull Wing", "Ansem Report 1"],
         baus=baus("hb", (15, 21)),
+        limites=["lm-ohana"],
     ),
     parada(
         "lod-2", F2, "The Land of Dragons: segunda visita",
@@ -85,7 +86,7 @@ PARADAS = [
         "bc-2", F2, "Beast's Castle: segunda visita",
         "Vencer Xaldin na ponte. É a luta de história mais dura do Critical.",
         avisos=[
-            ("critical", "Xaldin mata em um combo. Salve antes, leve Reflect no atalho e não use Drive sem necessidade: contra a Organization a Antiform aparece mais."),
+            ("critical", "Xaldin mata em um combo. Salve antes, leve Reflect no atalho e só use Drive com um aliado caído, que trava a Antiform. Contra a Organization ela aparece muito mais."),
             ("dica", "Depois de convencer Beast, o emblema de Marluxia aparece no quarto dele. Deixe para a volta."),
         ],
         passos=[
@@ -98,6 +99,7 @@ PARADAS = [
         ],
         ganha=["Rumbling Rose", "Reflera", "Max HP +5", "Ansem Report 4"],
         pecas=["sunset-28"], trofeus=["a-budding-romance"],
+        limites=["lm-tornado"],
     ),
     parada(
         "oc-2", F2, "Olympus Coliseum: segunda visita",
@@ -151,6 +153,7 @@ PARADAS = [
         ganha=["Firaga", "Wishing Lamp"],
         baus=baus("ag", (25, 26)), pecas=["sunset-18", "daylight-35", "daylight-41"],
         trofeus=["what-friends-are-for"],
+        limites=["lm-never", "lm-flare"],
     ),
     parada(
         "ht-2", F2, "Halloween Town: segunda visita",
@@ -172,6 +175,7 @@ PARADAS = [
         passos=[
             ("hienas", "Elephant Graveyard: alcance as hienas com Running Tackle e emende o combo. O Limit de Simba ajuda."),
             ("oasis", "Encontre Simba no Oasis e siga para as Wastelands."),
+            ("materiais", "Antes de sair, junte aqui, porque a rota não volta a este mundo: 20 Power Gem (Shaman, Aerial Knocker), 6 Frost Crystal (Living Bone), 25 Lightning Shard (Rapid Thruster, em Pride Rock) e 3 Energy Crystal (Shaman, queda rara). A volta Stone Hollow, Oasis e save repõe os inimigos."),
         ],
         chefes=[
             ("Groundshaker", "Use proteção contra trovão. Suba com Leap, use Fend na boca e bata nos olhos e no cavaleiro."),
@@ -191,7 +195,7 @@ PARADAS = [
             ("rabbit", "Rabbit's House: três baús, Daylight 19 e Hunny Slider."),
             ("kanga", "Kanga's House: três baús, Daylight 13 e Balloon Bounce (10 balões na primeira vez)."),
             ("caverna", "The Spooky Cave: seis baús, Daylight 20 e The Expotition. Abra os baús antes de falar com Pooh."),
-            ("colina", "Starry Hill: dois baús e The Hunny Pot."),
+            ("colina", "Starry Hill: dois baús e The Hunny Pot. Terminar a história daqui dá 1 dos 7 Orichalcum+."),
             ("metas", "As metas do diário nesses cinco jogos são mais altas. Elas ficam na parada de volta."),
         ],
         ganha=["Curaga", "Sweet Memories", "1 Orichalcum+"],
@@ -214,6 +218,7 @@ PARADAS = [
         ganha=["Reflega", "Sleeping Lion", "Explosion", "Max HP +5", "1 Orichalcum+"],
         baus=baus("hb", 22) + baus("sp", (11, 14)),
         pecas=["sunset-48", "daylight-24", "sunset-3", "sunset-46"], trofeus=["electric-spark"],
+        limites=["lm-tron"],
     ),
     parada(
         "tt-3", F2, "Twilight Town: terceira visita",
@@ -238,7 +243,7 @@ PARADAS = [
     ),
     parada(
         "tw-1", F2, "The World That Never Was: até Proof of Existence",
-        "Ganhar Final Form, fazer as 13 Antiforms e abrir o save que deixa sair do castelo.",
+        "Ganhar Final Form, fazer as 13 Antiforms, fechar Wisdom Form e abrir o save que deixa sair do castelo.",
         avisos=[
             ("atencao", "Não avance até o fim agora. Salve em Proof of Existence, saia para o World Map e faça as voltas. Este save deixa ir e vir."),
             ("dica", "Corroded by Darkness: a Two Become One leva sempre a Final Form ou a Antiform. Troque de forma em Memory's Skyscraper, saia da sala e volte até contar 13 Antiforms. A contagem vale para o jogo todo."),
@@ -246,18 +251,20 @@ PARADAS = [
         passos=[
             ("travessia", "Fragment Crossing: quatro baús. Não há minimapa nesta sala."),
             ("arranha", "Memory's Skyscraper: três baús e Sunset 35."),
-            ("anti", "Equipe Two Become One e use Drive até fechar 13 Antiforms. Cada uso de forma comum aumenta a chance da próxima."),
+            ("anti", "Equipe Two Become One, com Donald e Goofy de pé, e entre em Valor, Wisdom, Limit ou Master no meio da luta até fechar 13 Antiforms. Para liberar a Final Form no caminho, tenha 5 barras de Drive a cada troca."),
+            ("wisdom7", "Com a Final Form liberada, o limite das formas sobe para LV7. Troque a Two Become One por outra Keyblade e feche Wisdom Form aqui, nos Shadows da Fragment Crossing."),
             ("beira", "The Brink of Despair: dois baús, um com Orichalcum+."),
             ("subida", "Nothing's Call tem dois baús. Crooked Ascension tem Sunset 26. Twilight's View tem o Cosmic Belt e um save."),
             ("oblivion", "Depois de Xigbar, Naught's Skyway: três baús. Você ganha Oblivion."),
             ("saida", "Proof of Existence: pegue Sunset 34, salve e saia para o World Map."),
         ],
         chefes=[
-            ("Roxas", "Sora luta sozinho, e Roxas já abre atacando: comece no Guard ou no Reflect. Guard na investida final do combo dele deixa Roxas tonto. Se ele puxar você para um duelo, escolha The End no instante em que aparecer: você toma as Keyblades dele. Não confia no tempo? Fuja do duelo com Reflect ou planando."),
+            ("Roxas", "Sora luta sozinho, e Roxas já abre atacando: comece no Guard ou no Reflect. Guard na investida final do combo dele deixa Roxas tonto. Se ele puxar você para um duelo, escolha The End no instante em que aparecer: você toma as Keyblades dele. Limit Form funciona sem aliado, e com Sora sozinho a Antiform não vem. Não confia no tempo do duelo? Fuja do duelo com Reflect ou planando."),
             ("Xigbar", "Ele atira de longe e muda o formato da sala. Use Warp Snipe para devolver os tiros e Reflect na rajada final."),
         ],
         ganha=["Two Become One", "Final Form", "Oblivion", "Combo Master", "Max MP +10", "Max HP +5", "Ansem Reports 3 e 8", "1 Orichalcum+"],
         baus=baus("tw", (1, 15)), pecas=["sunset-35", "sunset-26", "sunset-34"],
         trofeus=["corroded-by-darkness"],
+        formas=["fm-wisdom"],
     ),
 ]

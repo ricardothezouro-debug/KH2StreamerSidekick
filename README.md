@@ -4,10 +4,10 @@ Guia de platina em português para o [Streamer Sidekick](https://github.com/rica
 
 ## O que tem
 
-- **Rota:** 57 paradas na ordem de jogar, com os 301 baús e as 144 peças de quebra-cabeça da visita em que dá para pegar, e caixa para marcar. Têm foto 300 baús e 142 peças; os outros têm só o lugar escrito.
+- **Rota:** 57 paradas na ordem de jogar, com os 301 baús e as 144 peças de quebra-cabeça da visita em que dá para pegar, e caixa para marcar. Têm foto 300 baús e 142 peças; os outros têm só o lugar escrito. Os 16 baús do prólogo entram à parte, com foto, porque não contam no diário. Orichalcum+, receitas, formas, summons e Limits também aparecem na parada em que saem.
 - **Porta final:** o que conferir antes do último chefe e o que não se perde.
 - **Pós-jogo:** preparo e estratégia de cada luta pesada no Critical.
-- **Formas, Síntese, Diário e Gummi:** contadores ligados à rota. Marcar em um lugar marca no outro.
+- **Formas, Síntese, Diário e Gummi:** onde subir cada forma, como evitar a Antiform e contadores ligados à rota. Marcar em um lugar marca no outro.
 - **Troféus:** os 51, com filtro.
 - **Mais fácil:** o caminho para quem não joga no Critical, separado da rota principal.
 

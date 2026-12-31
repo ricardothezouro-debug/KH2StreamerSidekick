@@ -5,7 +5,7 @@ from __future__ import annotations
 from functools import lru_cache
 
 from . import (bau_data, cogumelo_data, diario_data, formas_data, gummi_data, luta_data, missao_data,
-               peca_data, portao_data, rota, sintese_data, trofeu_data)
+               peca_data, portao_data, rota, roxas_data, sintese_data, trofeu_data)
 
 # Item que já existe em outra lista usa a chave de lá.
 APELIDO = {
@@ -24,10 +24,21 @@ APELIDO = {
     ("forma", "fm-valor"): "passo:formas.valor", ("forma", "fm-wisdom"): "passo:formas.wisdom",
     ("forma", "fm-limit"): "passo:formas.limit", ("forma", "fm-master"): "passo:formas.master",
     ("forma", "fm-final"): "passo:formas.final",
+    ("roxas", "rx1"): "passo:roxas-1.bau-r1", ("roxas", "rx2"): "passo:roxas-1.bau-r2",
+    ("roxas", "rx15"): "passo:roxas-3.biblioteca", ("roxas", "rx16"): "passo:roxas-3.bau16",
+}
+# Na 1.0.0 um passo só valia por vários baús de Roxas. Quem já marcou não perde a marca.
+PASSO_ANTIGO = {
+    "passo:roxas-2.baus-central": ("rx3", "rx4", "rx5"),
+    "passo:roxas-2.baus-terrace": ("rx6", "rx7", "rx8", "rx9"),
+    "passo:roxas-3.jantar": ("rx10", "rx11"),
+    "passo:roxas-3.foyer": ("rx12", "rx13", "rx14"),
 }
 # Lista da parada -> tipo da chave
 TIPO_DA_LISTA = {"baus": "bau", "pecas": "peca", "lutas": "luta", "cogumelos": "cogumelo",
-                 "missoes": "missao", "gummi": "gummi", "trofeus": "trofeu"}
+                 "missoes": "missao", "gummi": "gummi", "trofeus": "trofeu", "roxas": "roxas",
+                 "formas": "forma", "summons": "summon", "limites": "limit",
+                 "orichalcum": "orichalcum", "puzzles": "puzzle"}
 
 
 def chave(tipo: str, id: str) -> str:
@@ -60,6 +71,7 @@ def chaves_por_tipo() -> dict[str, tuple[str, ...]]:
         "forma": [x[0] for x in formas_data.FORMAS],
         "summon": [x[0] for x in formas_data.SUMMONS],
         "porta": [x[0] for x in portao_data.PORTA],
+        "roxas": [x[0] for x in roxas_data.BAUS_ROXAS],
     }
     return {tipo: tuple(chave(tipo, i) for i in ids) for tipo, ids in tipos.items()}
 
@@ -69,10 +81,32 @@ def todas() -> tuple[str, ...]:
     return tuple(dict.fromkeys(c for grupo in chaves_por_tipo().values() for c in grupo))
 
 
+def migrar(feitos: set[str]) -> set[str]:
+    """Troca a marca de um passo antigo pelas caixas que ficaram no lugar dele."""
+    saida = set(feitos)
+    for antigo in saida & set(PASSO_ANTIGO):
+        saida.discard(antigo)
+        saida |= {chave("roxas", i) for i in PASSO_ANTIGO[antigo]}
+    return saida
+
+
+@lru_cache(maxsize=1)
+def selos() -> dict[str, str]:
+    """O que torna um baú, uma luta ou um passo especial: Orichalcum+, receita ou summon."""
+    saida = {}
+    for n, (oid, *_resto) in enumerate(sintese_data.ORICHALCUM_MAIS, 1):
+        saida[chave("orichalcum", oid)] = f"Orichalcum+ ({n} de 7)"
+    for rid, nome, _onde in sintese_data.RECEITAS:
+        saida[chave("receita", rid)] = f"receita {nome}"
+    for sid, nome, item, _onde in formas_data.SUMMONS:
+        saida[chave("summon", sid)] = f"summon {nome} ({item})"
+    return saida
+
+
 def limpar_importado(bruto) -> set[str]:
     """Aceita a lista de chaves ou {chave: true}. Chave desconhecida fica de fora."""
     if isinstance(bruto, dict):
         bruto = [k for k, v in bruto.items() if v]
     if not isinstance(bruto, (list, tuple, set)):
         return set()
-    return {x for x in bruto if isinstance(x, str)} & set(todas())
+    return migrar({x for x in bruto if isinstance(x, str)}) & set(todas())

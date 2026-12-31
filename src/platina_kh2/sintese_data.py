@@ -2,12 +2,13 @@
 
 from __future__ import annotations
 
+# Na ordem em que a rota passa por eles. O id não muda: é a marca salva de quem já usa o guia.
 ORICHALCUM_MAIS = [
-    ("om-1", "Twilight Town, Sunset Terrace", "Baú no terraço do telhado, na terceira visita."),
+    ("om-5", "100 Acre Wood", "Terminar Starry Hill, na segunda ida ao livro."),
     ("om-2", "Space Paranoids, Central Computer Mesa", "Baú, na segunda visita."),
+    ("om-1", "Twilight Town, Sunset Terrace", "Baú no terraço do telhado, na terceira visita."),
     ("om-3", "The World That Never Was, The Brink of Despair", "Baú."),
     ("om-4", "Atlantica", "Terminar o capítulo 5."),
-    ("om-5", "100 Acre Wood", "Terminar Starry Hill."),
     ("om-6", "Olympus Coliseum", "Vencer a Goddess of Fate Cup."),
     ("om-7", "Moogle", "Entregar todos os tipos de material."),
 ]

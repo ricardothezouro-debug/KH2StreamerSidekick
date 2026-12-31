@@ -5,6 +5,7 @@ from __future__ import annotations
 import json
 
 import pytest
+from PySide6.QtCore import Qt
 from PySide6.QtWidgets import QApplication, QLabel
 
 from platina_kh2 import guide_data, image_loader, module, page, paths, portao_data, progress, rota, storage
@@ -48,9 +49,25 @@ def test_toda_aba_e_toda_dobra_abrem(pagina):
     assert set(progress.todas()) == set(pagina._caixas), "Toda chave tem caixa em algum lugar"
 
 
+def test_nenhum_texto_mostra_codigo(pagina):
+    _abrir_tudo(pagina)
+    for r in pagina.findChildren(QLabel):
+        if "&#" in r.text() or "&amp;" in r.text() or "&quot;" in r.text():
+            assert r.textFormat() == Qt.TextFormat.RichText, r.text()
+
+
+def test_nao_saia_sem_visivel_com_a_parada_fechada(pagina):
+    for parada, item in (("tt-3", "Orichalcum+ (3 de 7)"), ("aw-2", "Orichalcum+ (1 de 7)"), ("hb-2", "Skill Recipe")):
+        cartao = pagina._paradas[parada]
+        cartao.dobra.abrir(False)
+        visiveis = [r.text() for r in cartao.quadro.findChildren(QLabel) if r.isVisibleTo(pagina)]
+        assert any("NÃO SAIA SEM" in t and item in t for t in visiveis), parada
+
+
 def test_marcar_em_um_lugar_marca_no_outro(pagina):
     _abrir_tudo(pagina)
-    for chave in ("bau:tt30", "peca:sunset-22", "missao:cp-destino", "trofeu:rookie", "luta:lt-zexion"):
+    for chave in ("bau:tt30", "peca:sunset-22", "missao:cp-destino", "trofeu:rookie", "passo:formas.valor", "limit:lm-pride",
+                  "luta:lt-zexion"):
         caixas = pagina._caixas[chave]
         assert len(caixas) >= 2, chave
         caixas[0].setChecked(True)

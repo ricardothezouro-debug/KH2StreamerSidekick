@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from .rota_base import baus, parada
 
-F3 = "Voltas com as formas no máximo"
+F3 = "Uma volta por mundo"
 F4 = "Final do jogo"
 F5 = "Pós-jogo"
 
@@ -15,93 +15,109 @@ def gm(rota: str, *partes: str) -> list[str]:
 
 PARADAS = [
     parada(
-        "formas", F3, "Subir as formas até o LV7",
-        "As formas dão pulo, corrida e voo para Sora. Quase toda peça que sobrou depende disso.",
+        "formas", F3, "Antes de sair: o plano das voltas",
+        "Uma ida a cada mundo, com cada forma subindo no mundo em que ela rende mais.",
         avisos=[
-            ("dica", "Antes de voltar aos mundos, leve pelo menos Valor, Master e Final ao LV7. High Jump LV3, Aerial Dodge LV3 e Glide LV3 alcançam todas as peças que faltam."),
+            ("dica", "Por que Agrabah primeiro: Valor e Limit fecham lá sem depender de mais nada. Depois vem Twilight Town, onde Master e Final fecham na torre. Dali em diante você tem os pulos e o voo no máximo, e nenhum mundo pede segunda viagem por causa de peça."),
             ("dica", "Drive acabando? Ainda transformado, vá a um save, escolha World Map e pouse de novo. O medidor volta cheio. Se Sora já voltou ao normal, não funciona."),
+            ("dica", "Antes de sair de cada mundo, abra o diário e a lista de materiais dos Moogles. Cada parada diz o que juntar ali. As quantidades são de uma rota só: veja a aba Síntese."),
         ],
         passos=[
-            ("valor", "Valor ao LV7: ganha por golpe que acerta. Combo no ar, sem fechar. O cogumelo da Treasure Room, em Agrabah, aguenta tudo isso."),
-            ("limit", "Limit ao LV7: ganha a cada finalização de Limit, mesmo errando. Mesmo lugar, com Ethers."),
-            ("wisdom", "Wisdom ao LV7: ganha por Heartless derrotado. As janelas de Timeless River e a volta por Agrabah rendem bem."),
-            ("master", "Master ao LV7: ganha por orbe de Drive, e a grande vale 3. Equipe Jackpot em todos e lute em The Land of Dragons ou Timeless River."),
-            ("final", "Final ao LV7: só conta Nobody derrotado. Volte ao castelo e repita Naught's Skyway."),
-            ("summon", "Summon Gauge: chame um aliado sempre que o Drive sobrar. As copas Paradox pedem LV5 e depois LV7."),
+            ("chaves", "Em Equipment, dê a Star Seeker para a Valor Form e a Sweet Memories para a Master Form. Deixe Oathkeeper em Sora enquanto treina: ela estica o tempo da transformação."),
+            ("aliados", "Ligue Jackpot e Lucky Lucky em Donald e Goofy. Mais munny e mais material em toda luta das voltas."),
         ],
     ),
     parada(
+        "volta-ag", F3, "Volta a Agrabah",
+        "Valor e Limit no LV7, o cogumelo nº 5, Vexen, o tapete e duas peças.",
+        avisos=[
+            ("atencao", "Suba Valor e Limit ANTES de vencer o cogumelo nº 5. Ele é o saco de pancada das duas."),
+            ("critical", "Vexen pode ser duro nesta altura. Se travar, siga a rota: a Peddler's Shop é ponto de pouso, então voltar só por ele depois é rápido."),
+        ],
+        passos=[
+            ("tesouro", "Pouse em Agrabah e vá à Treasure Room, na Cave of Wonders. Suba as duas formas, vença o cogumelo e pegue Sunset 23."),
+            ("genie", "Chame Genie e use as formas dele, uma de cada vez. São quatro Limits do diário de uma vez."),
+            ("materiais", "Antes de sair, junte: 20 Blazing Gem (Fiery Globe, Fat Bandit), 6 Blazing Crystal (Crimson Jazz), 20 Frost Gem (Icy Cube, Fortuneteller), 25 Power Stone (Silver Rock, Luna Bandit) e 25 Lightning Stone (Emerald Blues). Volta boa: Agrabah, Bazaar, entrada da Cave of Wonders e Stone Guardians."),
+        ],
+        pecas=["sunset-41", "sunset-23"],
+        lutas=["lt-vexen"], cogumelos=["cg-5"], missoes=["ms-sand", "ms-carpet"],
+        formas=["fm-valor", "fm-limit"], limites=["lm-sonic", "lm-strike", "lm-arcana", "lm-infinity"],
+    ),
+    parada(
         "volta-tt", F3, "Volta a Twilight Town",
-        "Três cogumelos, todos os trabalhos, os Struggles e Lexaeus.",
+        "Master e Final no LV7 na torre. Depois três cogumelos, os trabalhos, os Struggles e Lexaeus.",
         avisos=[
             ("atencao", "A ordem dos adversários do Struggle varia entre as fontes. Siga o que o quadro mostrar e vença dez vezes quando ele pedir."),
         ],
         passos=[
-            ("cartazes", "Poster Duty pede as três habilidades de movimento no LV3. Se não alcançar, volte depois das formas."),
+            ("torre", "Pouse na torre primeiro. Na Sorcerer's Loft, suba Master Form com os Gamblers. Depois suba e desça a torre em Final Form até o LV7."),
+            ("topo", "Ainda na torre: Sunset 22 na Wardrobe, Sunset 15 na escadaria e o cogumelo nº 8 do lado de fora."),
+            ("cartazes", "Só agora vá para a cidade. Poster Duty pede High Jump, Aerial Dodge e Glide no LV3, e com Valor, Master e Final no LV7 você tem os três."),
+            ("materiais", "Enquanto sobe a torre, os Nobodies soltam Dense e Twilight. Guarde tudo."),
         ],
         pecas=["sunset-15", "sunset-22", "sunset-10", "sunset-8", "daylight-28", "daylight-22"],
         lutas=["lt-lexaeus"], cogumelos=["cg-8", "cg-12", "cg-7"],
         missoes=["ms-mail", "ms-cargo", "ms-grandstander", "ms-poster", "ms-bumble", "ms-junk", "ms-rave",
                  "ms-hayner", "ms-seifer", "ms-setzer"],
+        formas=["fm-master", "fm-final"],
     ),
     parada(
-        "volta-hb", F3, "Volta a Hollow Bastion",
-        "Peças altas da cidade, um cogumelo e o skate de Scrooge.",
-        pecas=["heart-6", "sunset-4", "sunset-12", "frontier-4", "sunset-47"],
-        cogumelos=["cg-9"], missoes=["ms-freestyle"],
+        "volta-oc", F3, "Volta a Olympus Coliseum",
+        "Zexion, um cogumelo, Phil e quatro peças do Underworld.",
+        passos=[
+            ("materiais", "Antes de sair, junte 25 Blazing Stone (Tornado Step) dando voltas pela Cave of the Dead."),
+        ],
+        pecas=["daylight-25", "daylight-34", "daylight-40", "daylight-46"],
+        lutas=["lt-zexion"], cogumelos=["cg-6"], missoes=["ms-phil-treino", "ms-phil-maniac", "ms-phil-1000"],
+    ),
+    parada(
+        "copas-1", F3, "As três primeiras copas",
+        "Você já está no Coliseum: vencer agora poupa uma viagem e abre a quarta copa.",
+        avisos=[("dica", "Bater a pontuação do diário na mesma vitória economiza uma copa inteira.")],
+        lutas=[], missoes=["cp-pp", "cp-cerberus", "cp-titan"],
+        trofeus=["rookie", "novice-hero", "artisan-hero"],
+    ),
+    parada(
+        "volta-dc", F3, "Volta a Disney Castle e Timeless River",
+        "Três peças e um cogumelo.",
+        passos=[
+            ("wisdom-resto", "Faltou nível na Wisdom Form? Termine aqui, passando de janela em janela em Timeless River."),
+            ("materiais", "Antes de sair, junte nas janelas: 28 Dark Shard (Shadow, Soldier) e 25 Frost Stone (Hot Rod, Aeroplane)."),
+        ],
+        pecas=["duality-3", "daylight-16", "duality-9"], cogumelos=["cg-11"],
+    ),
+    parada(
+        "volta-pr", F3, "Volta a Port Royal",
+        "Larxene, um cogumelo, o skate de Will e três peças.",
+        passos=[("harbor", "Sunset 42 fica no Harbor. A rota consultada pega na segunda luta do Grim Reaper. Se você não pegou lá, pegue agora."),
+                ("materiais", "Rabid Dog, no Harbor e no navio, solta Lucid Shard. Junte 30 entre aqui e Halloween Town.")],
+        pecas=["frontier-7", "daylight-39", "sunset-42"],
+        lutas=["lt-larxene"], cogumelos=["cg-10"], missoes=["ms-time"],
+    ),
+    parada(
+        "volta-ht", F3, "Volta a Halloween Town",
+        "Pro Skater, os presentes e um cogumelo.",
+        passos=[("skate5000", "Pro Skater: fale com Lock em Yuletide Hill, pule na parede que solta presentes e aperte Square sem parar até 5.000 pontos."),
+                ("materiais", "Antes de sair, junte: 30 Lucid Shard (Trick Ghost), se não fechou em Port Royal, e 25 Lucid Stone (Graveyard, Toy Soldier, Wight Knight).")],
+        pecas=["sunset-21", "sunset-25"], cogumelos=["cg-2"], missoes=["ms-workshop", "ms-gift"],
+        trofeus=["pro-skater"],
     ),
     parada(
         "volta-lod", F3, "Volta a The Land of Dragons",
         "As duas peças do Throne Room, a trilha e um cogumelo.",
+        passos=[
+            ("materiais", "Antes de sair, junte: 30 Frost Shard (Hook Bat), 25 Dark Stone (Nightwalker, Assault Rider), 8 Dark Crystal (Air Pirate) e o que faltar de Lightning Stone (Emerald Blues). A Village Cave com a volta pelo mapa repõe os inimigos."),
+        ],
         pecas=["frontier-8", "daylight-8", "daylight-9", "daylight-15", "sunset-43"], cogumelos=["cg-4"],
     ),
     parada(
         "volta-bc", F3, "Volta a Beast's Castle",
         "Marluxia, um cogumelo e duas peças.",
         avisos=[("critical", "Marluxia não olha para o seu HP: o contador em cima de Sora é que decide. Zerou, é game over.")],
+        passos=[
+            ("materiais", "Antes de sair, junte: 20 Dark Gem (Gargoyle), 30 Blazing Shard (Hammer Frame) e 10 Power Shard (Large Body). Volta boa: The Beast's Room, The West Wing, Secret Passage, Dungeon e de volta ao quarto."),
+        ],
         pecas=["daylight-43", "sunset-37"], lutas=["lt-marluxia"], cogumelos=["cg-3"],
-    ),
-    parada(
-        "volta-oc", F3, "Volta a Olympus Coliseum",
-        "Zexion, um cogumelo, Phil e quatro peças do Underworld.",
-        pecas=["daylight-25", "daylight-34", "daylight-40", "daylight-46"],
-        lutas=["lt-zexion"], cogumelos=["cg-6"], missoes=["ms-phil-treino", "ms-phil-maniac", "ms-phil-1000"],
-    ),
-    parada(
-        "volta-dc", F3, "Volta a Disney Castle e Timeless River",
-        "Três peças e um cogumelo.",
-        pecas=["duality-3", "daylight-16", "duality-9"], cogumelos=["cg-11"],
-    ),
-    parada(
-        "volta-pr", F3, "Volta a Port Royal",
-        "Larxene, um cogumelo, o skate de Will e três peças.",
-        passos=[("harbor", "Sunset 42 fica no Harbor. A rota consultada pega na segunda luta do Grim Reaper. Se você não pegou lá, pegue agora.")],
-        pecas=["frontier-7", "daylight-39", "sunset-42"],
-        lutas=["lt-larxene"], cogumelos=["cg-10"], missoes=["ms-time"],
-    ),
-    parada(
-        "volta-ag", F3, "Volta a Agrabah",
-        "Vexen, um cogumelo, o tapete e duas peças.",
-        pecas=["sunset-41", "sunset-23"],
-        lutas=["lt-vexen"], cogumelos=["cg-5"], missoes=["ms-sand", "ms-carpet"],
-    ),
-    parada(
-        "volta-ht", F3, "Volta a Halloween Town",
-        "Pro Skater, os presentes e um cogumelo.",
-        passos=[("skate5000", "Pro Skater: fale com Lock em Yuletide Hill, pule na parede que solta presentes e aperte Square sem parar até 5.000 pontos.")],
-        pecas=["sunset-21", "sunset-25"], cogumelos=["cg-2"], missoes=["ms-workshop", "ms-gift"],
-        trofeus=["pro-skater"],
-    ),
-    parada(
-        "volta-sp", F3, "Volta a Space Paranoids",
-        "Uma peça e o Light Cycle do diário.",
-        pecas=["sunset-44"], missoes=["ms-cycle"],
-    ),
-    parada(
-        "volta-aw", F3, "Volta ao 100 Acre Wood",
-        "As metas do diário nos cinco jogos e duas peças.",
-        pecas=["daylight-7", "daylight-14"],
-        missoes=["ms-piglet", "ms-rabbit", "ms-kanga", "ms-caverna", "ms-hunny"],
     ),
     parada(
         "atlantica", F3, "Atlantica",
@@ -115,7 +131,7 @@ PARADAS = [
             ("cap2", "Capítulo 2, Part of Your World: pede Magnet. Cinco Excellents seguidos."),
             ("cap3", "Capítulo 3, Under the Sea: pede 5 barras de Drive. Aperte Square só quando for o rosto de Ariel."),
             ("cap4", "Capítulo 4, Ursula's Revenge: pede Magnera. No medidor roxo, aperte Cross sem parar."),
-            ("cap5", "Capítulo 5, A New Day is Dawning: pede Thundaga. São 30.000 pontos. Não aperte quando aparecer Sebastian."),
+            ("cap5", "Capítulo 5, A New Day is Dawning: pede Thundaga. São 30.000 pontos. Não aperte quando aparecer Sebastian. O prêmio inclui 1 dos 7 Orichalcum+."),
             ("repetir", "Repita cada música para marcar as missões do diário e confira antes de sair."),
         ],
         ganha=["Mysterious Abyss", "Blizzaga", "1 Orichalcum+", "Undersea Kingdom Map"],
@@ -124,17 +140,36 @@ PARADAS = [
         trofeus=["kindred-spirits"],
     ),
     parada(
-        "copas-1", F3, "As três primeiras copas",
-        "Podem esperar o pós-jogo, mas vencer agora já abre a quarta.",
-        avisos=[("dica", "Bater a pontuação do diário na mesma vitória economiza uma copa inteira.")],
-        lutas=[], missoes=["cp-pp", "cp-cerberus", "cp-titan"],
-        trofeus=["rookie", "novice-hero", "artisan-hero"],
+        "volta-hb", F3, "Volta a Hollow Bastion",
+        "Peças altas da cidade, um cogumelo e o skate de Scrooge.",
+        avisos=[
+            ("dica", "100 Acre Wood, Space Paranoids e a Cavern of Remembrance ficam todos aqui dentro. As quatro paradas seguidas são uma viagem só."),
+        ],
+        passos=[
+            ("materiais", "Antes de sair, junte: 20 Lucid Gem (Bookmaster, na Borough), 20 Lightning Gem (Armored Knight) e 6 Power Crystal (Morning Star), entre a Great Maw e o Postern."),
+        ],
+        pecas=["heart-6", "sunset-4", "sunset-12", "frontier-4", "sunset-47"],
+        cogumelos=["cg-9"], missoes=["ms-freestyle"],
+    ),
+    parada(
+        "volta-aw", F3, "Volta ao 100 Acre Wood",
+        "O livro fica em Merlin's House. As metas do diário nos cinco jogos e duas peças.",
+        pecas=["daylight-7", "daylight-14"],
+        missoes=["ms-piglet", "ms-rabbit", "ms-kanga", "ms-caverna", "ms-hunny"],
+    ),
+    parada(
+        "volta-sp", F3, "Volta a Space Paranoids",
+        "Entre pelo Ansem's Study. Uma peça e o Light Cycle do diário.",
+        passos=[
+            ("materiais", "Antes de sair, junte 5 Lightning Crystal (Strafer, Devastator)."),
+        ],
+        pecas=["sunset-44"], missoes=["ms-cycle"],
     ),
     parada(
         "cor", F3, "Cavern of Remembrance",
         "A caverna atrás do Postern. Pede as habilidades de movimento no máximo.",
         avisos=[
-            ("critical", "Os inimigos daqui batem bem mais forte que os da história. Se apanhar demais, deixe para o pós-jogo: nada aqui se perde."),
+            ("critical", "Os inimigos daqui batem bem mais forte que os da história. Se apanhar demais, deixe para o pós-jogo: nada aqui se perde, e a rota volta a Hollow Bastion de qualquer jeito para o nível 99 e as lutas de dados."),
             ("dica", "Quick Run, Aerial Dodge e Glide só chegam ao máximo dentro da forma certa. Troque de forma em cada trecho."),
         ],
         passos=[
@@ -145,6 +180,7 @@ PARADAS = [
             ("maquinas", "Engine Chamber: quatro baús. Um fica lá embaixo, no vão entre os canos."),
             ("planar", "Último trecho: plane em Final Form e pegue as três peças no caminho."),
             ("nobodies", "Transport to Remembrance: ondas de Nobodies. O prêmio é Item Slot +1."),
+            ("materiais", "Os inimigos daqui são os únicos que soltam Remembrance. Junte os quatro tipos enquanto atravessa."),
             ("jardim", "Garden of Assemblage: use o computador para abrir o atalho até a Restoration Site."),
         ],
         ganha=["Item Slot +1", "Atalho para o Garden of Assemblage"],
@@ -156,7 +192,7 @@ PARADAS = [
         "tw-2", F4, "The World That Never Was: até o último save",
         "Luxord, Saïx, o reencontro e o primeiro Xemnas.",
         avisos=[
-            ("critical", "Não use Drive contra Luxord, Saïx e Xemnas. A chance de Antiform sobe contra a Organization."),
+            ("critical", "Contra Luxord e Saïx, escolha Final Form no menu: ela nunca vira Antiform e ainda zera a conta. As outras formas são arriscadas aqui, porque contra a Organization a chance de Antiform sobe muito. Contra o primeiro Xemnas Sora está sozinho, e sozinho a Antiform não vem: use Limit Form."),
             ("atencao", "O save do Altar of Naught ainda deixa sair. A porta depois dele, não. Pare ali e faça a lista da aba Porta final."),
         ],
         passos=[
@@ -173,6 +209,7 @@ PARADAS = [
         ganha=["Max HP +5 três vezes", "Max MP +10", "Os Ansem Reports que faltavam"],
         baus=baus("tw", (16, 19)), pecas=["sunset-11", "sunset-17", "sunset-20", "daylight-17"],
         trofeus=["reunion"],
+        limites=["lm-eternal"],
     ),
     parada(
         "final", F4, "Batalha final",
@@ -193,11 +230,6 @@ PARADAS = [
         trofeus=["critical-competitor", "proud-player", "ambitious-adventurer"],
     ),
     parada(
-        "pos-cogumelos", F5, "Os cogumelos que faltam",
-        "O nº 1 só existe depois dos créditos. O nº 13 só vem com os outros doze.",
-        cogumelos=["cg-1", "cg-13"], trofeus=["mushroom-master"],
-    ),
-    parada(
         "pos-nave", F5, "Todas as missões de nave",
         "Os quatro troféus de nave de uma vez.",
         avisos=[("dica", "Dá para adiantar rotas entre um mundo e outro, se as missões já estiverem abertas no seu mapa. Veja a aba Gummi.")],
@@ -208,8 +240,13 @@ PARADAS = [
         trofeus=["veteran-pilot", "ace-pilot", "gummi-ship-collector", "top-gun"],
     ),
     parada(
+        "pos-cogumelos", F5, "Os cogumelos que faltam",
+        "O nº 1 só existe depois dos créditos. O nº 13 só vem com os outros doze, em Hollow Bastion, onde a rota continua.",
+        cogumelos=["cg-1", "cg-13"], trofeus=["mushroom-master"],
+    ),
+    parada(
         "nivel-99", F5, "Nível 99",
-        "Antes dos chefes secretos. Cada nível conta no Critical.",
+        "No mesmo lugar do cogumelo nº 13 e das lutas de dados. Cada nível conta no Critical.",
         avisos=[("atencao", "Confira que No Experience está DESLIGADA e que Gull Wing está equipada.")],
         passos=[
             ("laco", "Cavern of Remembrance: Mineshaft para o Garden of Assemblage e de volta, vencendo os Nobodies."),
@@ -219,13 +256,6 @@ PARADAS = [
         trofeus=["level-master"],
     ),
     parada(
-        "pos-chefes", F5, "Sephiroth e Lingering Will",
-        "Os dois chefes secretos.",
-        avisos=[("dica", "Sephiroth já está aberto desde a segunda visita a Space Paranoids. Se quiser tentar antes, pode.")],
-        lutas=["lt-sephiroth", "lt-lingering"], missoes=["ms-sephiroth"],
-        trofeus=["one-winged-angel", "lingering-will"],
-    ),
-    parada(
         "pos-dados", F5, "As 13 lutas de dados",
         "Garden of Assemblage. A ordem abaixo é a da rota all-Critical.",
         lutas=["lt-d-roxas", "lt-d-luxord", "lt-d-axel", "lt-d-larxene", "lt-d-marluxia", "lt-d-saix", "lt-d-lexaeus",
@@ -233,8 +263,15 @@ PARADAS = [
         baus=baus("hb", 46), trofeus=["to-rule-them-all"],
     ),
     parada(
+        "pos-chefes", F5, "Sephiroth e Lingering Will",
+        "Sephiroth ainda em Hollow Bastion, e depois Lingering Will no Disney Castle.",
+        avisos=[("dica", "Sephiroth já está aberto desde a segunda visita a Space Paranoids. Se quiser tentar antes, pode.")],
+        lutas=["lt-sephiroth", "lt-lingering"], missoes=["ms-sephiroth"],
+        trofeus=["one-winged-angel", "lingering-will"],
+    ),
+    parada(
         "copa-destino", F5, "Goddess of Fate Cup",
-        "A copa que dá um dos sete Orichalcum+. Vem antes da síntese por isso.",
+        "A copa que dá 1 dos 7 Orichalcum+. Vem antes da síntese por isso.",
         avisos=[
             ("atencao", "Sem esta copa a Ultima Weapon não fecha: o prêmio é 1 dos 7 Orichalcum+ do jogo."),
             ("dica", "Ela abre com as três primeiras copas vencidas e a primeira luta com Xemnas feita. Se quiser, dá para vencer antes do final."),
@@ -250,12 +287,12 @@ PARADAS = [
         ],
         passos=[
             ("energy", "Guarde 1 Energy Crystal para a Ultima Weapon desde já e não gaste o último em outra receita. Ele cai de Shaman e Neoshadow, com sorte baixa."),
-            ("materiais", "Complete os tipos de material. O último prêmio da coleção é o sétimo Orichalcum+. Se ele não vier na hora, saia da loja e entre de novo."),
+            ("materiais", "Seguindo os passos de material de cada mundo, aqui só falta completar. Compare a lista dos Moogles com a aba Síntese."),
             ("receitas", "Faça uma unidade de cada item de Recipes, Free Development e Creations."),
             ("ultima", "Faça a Ultima Weapon com Energy Crystal marcado e 7 Orichalcum+ na tela."),
-            ("puzzles", "Monte os seis quebra-cabeças no diário, em Puzzle Pieces."),
         ],
         trofeus=["craftsman", "puzzler"],
+        orichalcum=["om-7"], puzzles=["awakening", "heart", "duality", "frontier", "daylight", "sunset"],
     ),
     parada(
         "copas-2", F5, "As quatro copas Paradox",

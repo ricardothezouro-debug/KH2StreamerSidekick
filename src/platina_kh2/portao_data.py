@@ -20,7 +20,7 @@ PERDIVEIS = [
     ("pd-baus-dia6", "Baús de Roxas 10 a 16", "Ao acordar Sora, no Dia 6", "roxas-3",
      "Abra os sete baús da mansão no caminho. Seis ficam antes do Basement Hall e o último, depois de Axel.", False),
     ("pd-anklet", "Dark Anklet", "Quando o portal do Lingering Will abre, depois dos créditos", "dc-1",
-     "Abra a loja do Moogle do Disney Castle uma vez antes de terminar o jogo. Só o KHWiki conta isso.", False),
+     "Abra a loja do Moogle do Disney Castle uma vez antes de terminar o jogo. Depois de aberta uma vez, o item passa a ser vendido também em Twilight Town e Hollow Bastion.", False),
 ]
 
 NAO_PERDE = [
@@ -49,7 +49,7 @@ PORTA = [
     ("pt-save", "Save separado feito no Altar of Naught", "É a sua saída de emergência. Não grave por cima."),
     ("pt-itens", "Itens cheios: Elixir, Mega-Ether e Hi-Potion em Sora e nos aliados", "São várias lutas seguidas sem loja."),
     ("pt-hab", "Reflect, Cure e Ether nos atalhos. Second Chance e Once More ligadas, se já tiver", "O Critical mata em um combo."),
-    ("pt-forma", "Conta de Antiform baixa: use Final Form uma vez antes", "Final Form tira 10 pontos da conta."),
+    ("pt-forma", "Conta de Antiform zerada: use Final Form uma vez antes", "Final Form tira 10 pontos da conta."),
 ]
 DEPOIS_DA_PORTA = [
     "A porta do Altar of Naught abre cinco lutas seguidas. Não há como sair até os créditos.",

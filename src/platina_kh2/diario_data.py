@@ -43,6 +43,7 @@ LIMITS = [
     ("lm-arcana", "Final Arcana", "Genie com Master Form"),
     ("lm-infinity", "Infinity", "Genie com Final Form"),
 ]
+NOTA_LIMITS_ROTA = "As fontes não dizem se basta ter o Limit. Use uma vez enquanto o aliado está com você e não precisa voltar por isso."
 NOTA_LIMITS = "Se um faltar no fim, use o Limit uma vez com aquele personagem no grupo e olhe de novo."
 
 LINKS = [

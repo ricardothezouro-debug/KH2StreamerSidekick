@@ -15,7 +15,7 @@ from PySide6.QtWidgets import (
 )
 
 from . import (bau_data, cogumelo_data, diario_data, facil_data, formas_data, guide_data, gummi_data,
-               luta_data, missao_data, peca_data, portao_data, progress, rota, sintese_data, trofeu_data)
+               luta_data, missao_data, peca_data, portao_data, progress, rota, roxas_data, sintese_data, trofeu_data)
 from .cores import TIER, cor
 from .fotos import foto_de
 from .image_loader import ImageLoader
@@ -30,6 +30,11 @@ PUZZLE = {q[0]: q for q in peca_data.QUEBRA_CABECAS}
 FICHA = {x["id"]: x for x in luta_data.LUTAS + cogumelo_data.COGUMELOS + missao_data.MISSOES
          + missao_data.COPAS + gummi_data.GUMMI}
 TROFEU = {t[0]: t for t in trofeu_data.TROFEUS}
+ROXAS = {b[0]: b for b in roxas_data.BAUS_ROXAS}
+FORMA = {f[0]: f for f in formas_data.FORMAS}
+SUMMON = {s[0]: s for s in formas_data.SUMMONS}
+LIMIT = {x[0]: x for x in diario_data.LIMITS}
+ORICHALCUM = {o[0]: o for o in sintese_data.ORICHALCUM_MAIS}
 MUNDO_DO_BAU = {sigla: nome for sigla, nome, _n in bau_data.MUNDOS_BAUS}
 
 AVISO = {"perdivel": ("PERDÍVEL", "warning"), "atencao": ("ATENÇÃO", "danger"),
@@ -52,11 +57,37 @@ def nome_da_peca(pid: str) -> str:
     return f"{PUZZLE[puzzle][1]} {numero}"
 
 
+def selo_de(tipo: str, id: str) -> list[str]:
+    selo = progress.selos().get(progress.chave(tipo, id))
+    return [f"Importante: {selo}"] if selo else []
+
+
 def descrever(tipo: str, id: str) -> tuple[str, list[str]]:
     """(nome, linhas) de qualquer item que a rota manda pegar."""
     if tipo == "bau":
         _id, item, sala, onde = BAU[id]
-        return f"{item}", [sala, onde]
+        return f"{item}", [sala, onde] + selo_de(tipo, id)
+    if tipo == "roxas":
+        _id, item, sala, onde = ROXAS[id]
+        return f"Baú de Roxas {id[2:]}: {item}", [sala, onde]
+    if tipo == "forma":
+        _id, nome, onde, como, exp, dom, drive = FORMA[id]
+        return f"{nome} no LV7", [
+            f"Ganha em: {onde}", f"Sobe com: {como}. Total até o LV7: {exp} pontos.",
+            f"Sora aprende: {dom}. Gasta {drive} barras de Drive.", *formas_data.FARM[id]]
+    if tipo == "summon":
+        _id, nome, item, onde = SUMMON[id]
+        return f"Summon {nome}", [f"{item}. {onde}"]
+    if tipo == "limit":
+        _id, nome, onde = LIMIT[id]
+        return f"Limit {nome}", [onde]
+    if tipo == "orichalcum":
+        _id, nome, onde = ORICHALCUM[id]
+        numero = list(ORICHALCUM).index(id) + 1
+        return f"Orichalcum+ {numero} de 7: {nome}", [onde]
+    if tipo == "puzzle":
+        _id, nome, total, premio = PUZZLE[id]
+        return f"{nome} montado", [f"{total} peças. Prêmio: {premio}"]
     if tipo == "peca":
         _id, _mundo, sala, onde, exige = PECA[id]
         return f"Peça {nome_da_peca(id)}", [sala, onde] + ([f"Precisa de: {exige}"] if exige else [])
@@ -90,6 +121,12 @@ class Parada:
         objetivo = rotulo(esc(dados["objetivo"]), "Muted")
         objetivo.setContentsMargins(26, 0, 0, 0)
         caixa.addWidget(objetivo)
+        levar = [progress.selos()[c] for c in self.chaves if c in progress.selos()]
+        if levar:
+            linha = rotulo(f"<span style='color:{cor('primary')};font-weight:700'>NÃO SAIA SEM</span>  "
+                           f"{esc(', '.join(levar))}.")
+            linha.setContentsMargins(26, 2, 0, 2)
+            caixa.addWidget(linha)
         for tipo, texto in dados["avisos"]:
             if tipo == "perdivel":
                 caixa.addWidget(pagina._aviso(tipo, texto))
@@ -408,9 +445,9 @@ class GuidePage(QWidget):
                           ir=rota.parada_de(id) if com_ir else None)
 
     def _itens(self, caixa: QVBoxLayout, tipo: str, ids: list[str], com_ir: bool = False) -> None:
-        """Baú, peça e troféu são curtos e vão em duas colunas. Luta e meta precisam da linha toda."""
+        """O que é curto vai em duas colunas. Luta, meta e forma precisam da linha toda."""
         linhas = [self._item_da_rota(tipo, i, com_ir) for i in ids]
-        if tipo in ("bau", "peca", "trofeu") and len(linhas) > 1:
+        if tipo in ("bau", "roxas", "peca", "trofeu", "limit", "summon", "puzzle") and len(linhas) > 1:
             caixa.addWidget(Grade(linhas))
             return
         for linha in linhas:
@@ -443,6 +480,10 @@ class GuidePage(QWidget):
         QVBoxLayout(self._resultados).setContentsMargins(0, 0, 0, 0)
         self._resultados.hide()
         coluna.addWidget(self._resultados)
+
+        self._cobertura = Dobra("Se eu seguir só a Rota, pego tudo?",
+                                lambda c: self._pontos(c, guide_data.COBERTURA))
+        coluna.addWidget(self._cobertura)
 
         self._lista_rota = QWidget()
         lista = QVBoxLayout(self._lista_rota)
@@ -511,9 +552,13 @@ class GuidePage(QWidget):
                     c.addWidget(rotulo(f"<b>{esc(nome)}</b><br>{esc(como)}"))
 
             caixa.addWidget(self._dobra_spoiler(f"Chefes desta parada ({len(dados['chefes'])})", montar))
-        for lista, titulo in (("baus", "Baús desta visita"), ("pecas", "Peças de quebra-cabeça desta visita"),
+        for lista, titulo in (("roxas", "Baús de Roxas (PERDÍVEL, não contam no diário)"),
+                              ("formas", "Formas para fechar aqui"),
+                              ("baus", "Baús desta visita"), ("pecas", "Peças de quebra-cabeça desta visita"),
+                              ("summons", "Summon"), ("limites", "Limits para usar uma vez aqui"),
                               ("lutas", "Lutas opcionais"), ("cogumelos", "Cogumelos"),
                               ("missoes", "Metas do diário e copas"), ("gummi", "Nave"),
+                              ("orichalcum", "O último Orichalcum+"), ("puzzles", "Quebra-cabeças para montar"),
                               ("trofeus", "Troféus que saem aqui")):
             ids = dados[lista]
             if not ids:
@@ -525,6 +570,8 @@ class GuidePage(QWidget):
             self._contar(conta, [progress.chave(tipo, i) for i in ids])
             cabeca.addWidget(conta)
             caixa.addLayout(cabeca)
+            if lista == "limites":
+                caixa.addWidget(rotulo(diario_data.NOTA_LIMITS_ROTA, "Muted"))
             self._itens(caixa, tipo, ids)
         depois = self._ficam_para_depois(dados)
         if depois:
@@ -637,12 +684,11 @@ class GuidePage(QWidget):
     # ----------------------------------------------------------- aba Formas
     def _aba_formas(self, coluna: QVBoxLayout) -> None:
         caixa = self._secao(coluna, "As cinco formas no LV7", formas_data.REGRAS_FORMAS)
-        for fid, nome, onde, como, exp, dom, drive in formas_data.FORMAS:
-            caixa.addWidget(self._item(progress.chave("forma", fid), f"{nome} no LV7", [
-                f"Ganha em: {onde}", f"Sobe com: {como}. Total até o LV7: {exp} pontos.",
-                f"Sora aprende: {dom}. Gasta {drive} barras de Drive."]))
-        caixa.addWidget(self._ir(rota.POR_ID["formas"]), 0, Qt.AlignmentFlag.AlignLeft)
-        self._secao(coluna, "Antiform", formas_data.ANTIFORM)
+        for fid in FORMA:
+            caixa.addWidget(self._item_da_rota("forma", fid, com_ir=True))
+        self._secao(coluna, "Antiform: como a conta funciona", formas_data.ANTIFORM_CONTA)
+        self._secao(coluna, "Antiform: o que impede ela de vir", formas_data.ANTIFORM_TRAVAS)
+        self._secao(coluna, "Antiform: quando você quer que ela venha", formas_data.ANTIFORM_TROFEU)
         caixa = self._secao(coluna, "Summons", [formas_data.REGRA_SUMMON])
         for sid, nome, item, onde in formas_data.SUMMONS:
             caixa.addWidget(self._item(progress.chave("summon", sid), nome, [f"{item}. {onde}"]))

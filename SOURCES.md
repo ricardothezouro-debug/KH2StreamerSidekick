@@ -1,6 +1,6 @@
 # Fontes
 
-Consulta em 30/12/2026. Versão conferida: PS4 (HD 1.5+2.5 ReMIX), Kingdom Hearts II Final Mix.
+Consulta em 30/12/2026, com nova rodada em 31/12/2026 (formas, Antiform, prólogo e ordem das voltas). Versão conferida: PS4 (HD 1.5+2.5 ReMIX), Kingdom Hearts II Final Mix.
 
 **Confiança.** ALTA: duas ou mais fontes independentes, abertas e lidas, que batem. MÉDIA: as fontes divergem em detalhe, ou só uma diz com todas as letras e outra apoia. BAIXA: uma fonte só. Cópia de outra página conta como a mesma fonte.
 
@@ -37,10 +37,42 @@ Consulta em 30/12/2026. Versão conferida: PS4 (HD 1.5+2.5 ReMIX), Kingdom Heart
 | Bônus de AP do Dia 2 | Falar com Hayner na Station Plaza | ALTA | [K], [U], [W] Roxas (1.050 munny ou mais para +2; o guia pede 1.200 por folga) |
 | Champion Belt ou Medal | Luta com Setzer, Dia 4 | ALTA | [K], [W] Setzer, [U] |
 | Baús de Roxas do Dia 3, 5 e 6 | Fim de cada trecho | ALTA | [K], [U]. O total diverge: 14 em uma, 16 na outra |
-| Dark Anklet | Abertura do portal do Lingering Will | BAIXA | só [W] Moogle_Shop |
+| Dark Anklet | Abertura do portal do Lingering Will, se a loja nunca foi aberta | MÉDIA | [W] Moogle_Shop, [A] 27258790. Uma pode ter vindo da outra |
+
+A lista de perdíveis de [A] 27258790, lida em 31/12/2026, não traz nada que afete troféu e que falte aqui. Ela cita ainda cenas que o modo Theater não grava e chefes que não dá para repetir.
+
+## Formas e Antiform (31/12/2026)
+
+| Afirmação no guia | Confiança | Fontes |
+|---|---|---|
+| Aliado desmaiado em campo trava a Antiform | ALTA | [W] Antiform, [GF], [J] |
+| Sora sozinho, aliado que não troca e livros de Zexion travam | MÉDIA | [W] Antiform |
+| Transformar fora da luta trava, mas soma 1 ponto | MÉDIA | [W] Antiform, [J]. [J] parece derivar de [W] |
+| Final Form tira 10 pontos e nunca vira Antiform | ALTA | [W], [GF], [A] 75128649, [U] |
+| Chance: 0 a 4 pontos 0%, 5 a 9 10%, 10 ou mais 25% | MÉDIA | [W], [A], [U]. [GF] diz 10%, 25% e 40% |
+| Antiform tira 4 pontos | MÉDIA | [W], [U]. [A] diz 5 |
+| Contra a Organization a chance multiplica | ALTA | [W] e [A] dizem 4 vezes, [GF] diz 5 |
+| Beast, Hades, Pete, Barbossa e 1000 Heartless: não vem | MÉDIA | [W] |
+| Two Become One força a Antiform | ALTA | [W] Final_Form, [T], [R] |
+| Valor e Limit no cogumelo nº 5 | ALTA | [W], [U], [A] 27265174, [R] |
+| Limit só ganha ponto no último comando | ALTA | [W], [U], [A]. Leitores de [A] dizem que Sonic Rave não deu ponto, por isso o guia dá a saída com Strike Raid |
+| Wisdom na Fragment Crossing antes de Riku voltar | MÉDIA | [A] e [J] com o prazo; [W] diz que a rua troca Shadow por Nobody, sem dizer quando. A segunda opção, Timeless River, está em [W], [U] e [A] |
+| Master nos Gamblers da Sorcerer's Loft, com Drive Converter e Jackpot | ALTA | [W] Master_Form e Gambler, [R] |
+| Master nas esferas da Cavern of Remembrance | MÉDIA | [A], [J] |
+| Final na torre | ALTA | [W], [A], [R] |
+| Encher o Drive pelo World Map ainda transformado | ALTA | [U], [A], [T] |
+
+## Ordem das voltas (31/12/2026)
+
+- A ordem junta duas coisas: as habilidades que cada peça e missão pede e o lugar onde cada forma sobe. Um teste garante que a forma vem antes de quem depende dela.
+- Agrabah antes de Twilight Town é escolha deste guia. [R] faz Twilight Town antes, mas deixa Vexen e o resto de Agrabah para uma quarta visita.
+- Quantidades de material por mundo: [R]. É a conta de uma rota só.
+- Magnega vem de Luxord no Final Mix ([W] Magnet, [U]). A versão 1.0.0 pedia Magnega no Bumble Buster antes disso. Corrigido: [R] faz a meta antes de Luxord.
+- Se a ficha de um Limit no diário pede usar ou só ter, nenhuma fonte diz. O guia manda usar uma vez.
 
 ## Baús, peças e fotos
 
+- Baús de Roxas: lugar e foto de [U], lugar conferido com [K]. O baú 2 não tem foto própria: a imagem mostra a rampa que leva até ele, e a legenda avisa.
 - Baús: posição e foto de [U], contagem de 301 conferida com [T] e [R].
 - Peças: as 144 foram comparadas uma a uma com [D]. As salas batem, menos as duas trocas citadas abaixo. O ponto exato das que as outras listas não detalham veio de [D] e [P]. [D], [R] e a lista da primeira visita em [U] puseram a Sunset 22 na volta à torre.
 - Fotos: cada uma foi aberta e comparada com o texto antes de entrar. Em [D], as fotos de Daylight 9 e Sunset 32 mostram outro lugar e não entraram. Sem foto no guia: essas duas peças e o baú da Proof of Nonexistence.
@@ -85,6 +117,9 @@ Consulta em 30/12/2026. Versão conferida: PS4 (HD 1.5+2.5 ReMIX), Kingdom Heart
 - [S] StrategyWiki: https://strategywiki.org/wiki/Kingdom_Hearts_II/Trophies e https://strategywiki.org/wiki/Kingdom_Hearts_II/Missions_and_Mini-Games
 - [G] Guiding Key: https://guiding-key.tumblr.com/kh2-trophies e https://guiding-key.tumblr.com/kh2-gummiships
 - [G2] Guiding Key, peças: https://guiding-key.tumblr.com/kh2-puzzles
+- [A] AppMedia (japonês): https://appmedia.jp/kh2fm/ mais o número citado: 75128649 (Antiform), 27265174 (subir formas), 75141465 (formas e aliados), 27258790 (perdíveis)
+- [J] Game Shinden (japonês): https://game-shinden.com/2-5d7c463e/
+- [GF] Guiding Key, formas: https://guiding-key.tumblr.com/kh2-forms
 - [K] KHGuides: https://www.khguides.com/kh2/twilight-town/roxas/ e https://www.khguides.com/kh2/collectibles/puzzle-pieces/
 - [U] Underbuffed: https://underbuffed.com/kingdom-hearts-2/
 - [D] KHDatabase: https://www.khdatabase.com/Walkthrough:Kingdom_Hearts_II/Puzzle_Piece_Locations

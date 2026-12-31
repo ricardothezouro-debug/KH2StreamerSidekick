@@ -18,6 +18,8 @@ from .fotos import credito
 
 def rotulo(texto: str, nome: str = "", quebra: bool = True) -> QLabel:
     lbl = QLabel(texto)
+    # Sem isto, texto sem marcação mostra o apóstrofo escapado como código.
+    lbl.setTextFormat(Qt.TextFormat.RichText)
     if nome:
         lbl.setObjectName(nome)
     lbl.setWordWrap(quebra)

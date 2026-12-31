@@ -28,7 +28,7 @@ PARADAS = [
             ("perdivel", "Dia 2: chegue a 1.200 munny ou mais ANTES de falar com Hayner na Station Plaza. O bônus de AP vira +2. Com menos munny ele cai para +1 ou nem vem. Não mexe em troféu e não tem como refazer."),
             ("perdivel", "Dia 3: abra os baús de Roxas 1 e 2 antes de sair de cada estação do sonho. Não dá para voltar. Não contam no diário nem em troféu."),
             ("critical", "O Critical dobra o dano que você leva e dá 50 AP logo no começo. Abra Abilities assim que puder e equipe tudo que couber."),
-            ("dica", "Os 16 baús do prólogo não contam no diário nem em troféu nenhum. Os locais de cada um estão nos passos."),
+            ("dica", "Os 16 baús do prólogo não contam no diário nem em troféu nenhum. Cada um tem caixa, lugar e foto na parada em que aparece."),
         ],
         passos=[
             ("arma", "Dia 1: escolha a arma do Struggle. Sword dá +1 de Strength, Hammer dá +1 de Defense e Wand dá +1 de Magic. É só um ponto, vale para sempre."),
@@ -36,14 +36,13 @@ PARADAS = [
             ("trabalhos", "Dia 2: faça os trabalhos do quadro. Mail Delivery, Cargo Climb e Grandstander ficam na subida da estação; Poster Duty, Bumble Buster e Junk Sweep ficam na Tram Common. Pare com 1.200 munny ou mais. Com 2.000 a história anda sozinha."),
             ("hayner2", "Dia 2: fale com Hayner na Station Plaza. O munny some na história de qualquer jeito, então não guarde."),
             ("dream", "Dia 3, Station of Serenity: escolha a Dream weapon. Recomendação para o Critical: Dream Shield, porque entrega Once More no nível 25, Damage Control no 41 e Second Chance no 49. Você aprende tudo nos três caminhos, só muda a ordem."),
-            ("bau-r1", "Baú de Roxas 1, Station of Serenity: Potion, depois dos três primeiros Dusks."),
-            ("bau-r2", "Baú de Roxas 2, Station of Calling: Potion, na plataforma no alto da primeira rampa."),
             ("equipar3", "Abra Abilities antes do chefe: Aerial Recovery, Reaction Boost, Finishing Plus, Draw e MP Hastera. Deixe No Experience DESLIGADA, porque o troféu do nível 99 depende da EXP."),
         ],
         chefes=[
             ("Twilight Thorn", "A cabeça é o ponto fraco. Responda aos botões na ordem em que aparecem: Key Counter, Lunarsault, Break Raid. Quando ele jogar espinhos no chão, use Reversal. Ele dá Max HP +5 e Guard: equipe Guard na hora."),
         ],
         ganha=["Guard", "Max HP +5"],
+        roxas=["rx1", "rx2"],
     ),
     parada(
         "roxas-2", F0, "Prólogo: Dias 4 e 5",
@@ -57,9 +56,7 @@ PARADAS = [
             ("save4", "Dia 4: salve na Sandlot antes de falar com o organizador."),
             ("200orbes", "Contra Hayner, junte as 200 orbes. A luta acaba no instante em que você pega a última, então 198 não serve. Se o tempo passar da metade e faltar muita orbe, recarregue o save."),
             ("setzer", "Depois de Vivi e Axel, vença Setzer para levar o Champion Belt. Perder para ele não trava a história."),
-            ("volta-trem", "Dia 5: depois de chegar à Sunset Terrace, pegue o trem de volta para a Central Station antes de fazer as maravilhas."),
-            ("baus-central", "Baús de Roxas 3 a 5, Central Station: Potion no canto nordeste ao lado do portão grande; Hi-Potion nos trilhos, no pé da plataforma oeste; Potion embaixo da escada sudoeste."),
-            ("baus-terrace", "Baús de Roxas 6 a 9, Sunset Terrace: Ability Ring num telhado baixo, subindo no teto do bonde e pulando; Potion embaixo desse telhado, entre o poste e a árvore; Hi-Potion depois da pontezinha de madeira a oeste; Potion na sacada à esquerda do caminho para Sunset Hill."),
+            ("volta-trem", "Dia 5: depois de chegar à Sunset Terrace, abra os quatro baús dela, pegue o trem de volta e abra os três da Central Station. Só então faça as maravilhas."),
             ("maravilhas", "Resolva as maravilhas: Spooky Steps, a parede que devolve a bola, o túnel com as cópias do Vivi, o reflexo na cachoeira, o saco que anda (Jump nas latas) e, com tudo pronto, o trem fantasma na Sunset Hill."),
             ("mansao5", "Vá ao portão da Old Mansion para fechar o dia."),
         ],
@@ -68,6 +65,7 @@ PARADAS = [
         ],
         ganha=["Champion Belt", "Scan"],
         trofeus=["struggle-champion"],
+        roxas=["rx3", "rx4", "rx5", "rx6", "rx7", "rx8", "rx9"],
     ),
     parada(
         "roxas-3", F0, "Prólogo: Dia 6",
@@ -77,18 +75,15 @@ PARADAS = [
         ],
         passos=[
             ("save6", "Salve no Usual Spot antes de sair."),
-            ("jantar", "Baús 10 e 11, Mansion: Dining Room: Potion à esquerda de quem entra e Elven Bandanna no canto do fundo."),
-            ("foyer", "Baús 12 a 14, Mansion: Foyer: Hi-Potion à direita das portas de vidro; Potion no alto do primeiro lance da escada esquerda; Potion no andar de cima, na passagem para a Library."),
-            ("namine", "White Room: pegue Naminé's Sketches e o mapa. Depois use a mesa da Library para abrir a escada escondida."),
-            ("biblioteca", "Baú 15, Library: Hi-Potion no andar de baixo, depois que a escada abrir."),
+            ("namine", "Limpe o Foyer, vá à White Room e pegue Naminé's Sketches e o mapa. Passe na Dining Room e só depois use a mesa da Library, que abre a escada escondida."),
             ("save-pc", "Salve na Computer Room. Dali para a frente é luta."),
-            ("bau16", "Baú 16, Basement Corridor: Hi-Potion logo no começo do corredor, depois de Axel."),
         ],
         chefes=[
             ("Axel (Dia 6)", "O chão pega fogo em volta. Feche combo para empurrá-lo e use Overtaker assim que aparecer. Clear Light apaga as chamas do chão."),
         ],
         ganha=["Sora fica com as habilidades, o munny e os itens de Roxas"],
         trofeus=["summers-end"],
+        roxas=["rx10", "rx11", "rx12", "rx13", "rx14", "rx15", "rx16"],
     ),
     parada(
         "tt-1", F1, "Twilight Town: primeira visita",
@@ -146,6 +141,7 @@ PARADAS = [
         ganha=["Hidden Dragon", "Aerial Sweep", "Slide Dash", "Max HP +5"],
         baus=baus("lod", (1, 13)),
         pecas=["heart-10", "heart-11", "awakening-12", "awakening-8", "awakening-11"],
+        limites=["lm-dragon"],
     ),
     parada(
         "bc-1", F1, "Beast's Castle: primeira visita",
@@ -169,6 +165,7 @@ PARADAS = [
         ganha=["Cure", "Upper Slash", "Retaliating Slash", "Armor Slot +1", "Max HP +5"],
         baus=baus("bc", (1, 21)),
         pecas=["awakening-10", "awakening-4", "awakening-9", "awakening-7", "awakening-6", "heart-12"],
+        limites=["lm-howling"],
     ),
     parada(
         "aw-1", F1, "100 Acre Wood: o livro de Merlin",
@@ -182,6 +179,7 @@ PARADAS = [
         ],
         ganha=["Baseball Charm (Chicken Little)"],
         baus=baus("aw", (1, 3)),
+        summons=["sm-chicken"],
     ),
     parada(
         "oc-1", F1, "Olympus Coliseum: primeira visita",
@@ -208,13 +206,14 @@ PARADAS = [
         baus=baus("oc", (1, 20)),
         pecas=["heart-3", "heart-9", "duality-6", "heart-4", "duality-10"],
         trofeus=["my-hero"],
+        limites=["lm-overdrive"],
     ),
     parada(
         "dc-1", F1, "Disney Castle",
         "Escoltar Minnie e abrir a porta para Timeless River.",
         avisos=[
             ("dica", "O baú grande da Library tem as primeiras Torn Pages, que abrem o 100 Acre Wood."),
-            ("perdivel", "Abra a loja do Moogle deste castelo pelo menos uma vez antes de terminar o jogo. Ela some quando o portal do Lingering Will aparece, e a Dark Anklet só é vendida por ela. Não vale troféu. Só uma fonte conta isso, então visite por garantia."),
+            ("perdivel", "Abra a loja do Moogle deste castelo pelo menos uma vez antes de terminar o jogo. Ela some quando o portal do Lingering Will aparece, e a Dark Anklet só é vendida por ela. Não vale troféu. Basta abrir a loja uma vez: depois o item também é vendido em Twilight Town e Hollow Bastion."),
         ],
         passos=[
             ("jardim", "Courtyard: dê a volta no sentido horário a partir do Gummi Hangar. Os baús ficam em cima das cercas vivas, junto com Heart 1, Heart 2 e Duality 12."),
@@ -223,6 +222,7 @@ PARADAS = [
         ],
         ganha=["Accessory Slot +1", "Auto Summon"],
         baus=baus("dc", (1, 8)), pecas=["heart-1", "duality-12", "heart-2"],
+        limites=["lm-trinity", "lm-fps"],
     ),
     parada(
         "tr-1", F1, "Timeless River",
@@ -264,6 +264,7 @@ PARADAS = [
         ],
         ganha=["Drive Gauge +1", "Aerial Spiral", "Aerial Finish", "Item Slot +1", "Follow the Wind"],
         baus=baus("pr", (1, 14)), pecas=["heart-7", "duality-11", "duality-4", "heart-5"],
+        limites=["lm-treasure", "lm-comet"],
     ),
     parada(
         "ag-1", F1, "Agrabah: primeira visita",
@@ -288,6 +289,7 @@ PARADAS = [
         baus=baus("ag", (1, 24)),
         pecas=["duality-5", "frontier-3", "frontier-9", "daylight-29", "frontier-10",
                "daylight-10", "daylight-11", "daylight-37", "daylight-6"],
+        summons=["sm-genie"], limites=["lm-trick", "lm-teamwork"],
     ),
     parada(
         "ht-1", F1, "Halloween Town: primeira visita",
@@ -306,6 +308,7 @@ PARADAS = [
         ganha=["Magnet", "Flash Step", "Item Slot +1"],
         baus=baus("ht", (1, 14)),
         pecas=["duality-8", "duality-2", "daylight-12", "daylight-21", "frontier-2"],
+        limites=["lm-applause"],
     ),
     parada(
         "pl-1", F1, "Pride Lands: primeira visita",
@@ -329,6 +332,7 @@ PARADAS = [
         baus=baus("pl", (1, 25)),
         pecas=["daylight-30", "daylight-42", "sunset-29", "daylight-2", "daylight-48",
                "daylight-1", "daylight-3", "daylight-47", "daylight-4", "daylight-18"],
+        limites=["lm-pride"],
     ),
     parada(
         "tt-2", F1, "Twilight Town: segunda visita",

@@ -10,7 +10,7 @@ import pytest
 
 from platina_kh2 import (bau_data, cogumelo_data, diario_data, formas_data, fotos, guide_data, gummi_data,
                          luta_data, missao_data, peca_data, portao_data, progress, rota, rota_base,
-                         sintese_data, trofeu_data)
+                         roxas_data, sintese_data, trofeu_data)
 
 RAIZ = Path(__file__).resolve().parents[1]
 PACOTE = RAIZ / "src" / "platina_kh2"
@@ -24,11 +24,16 @@ FONTE_DA_LISTA = {
     "missoes": [x["id"] for x in missao_data.MISSOES + missao_data.COPAS],
     "gummi": [x["id"] for x in gummi_data.GUMMI],
     "trofeus": [t[0] for t in trofeu_data.TROFEUS],
+    "roxas": [b[0] for b in roxas_data.BAUS_ROXAS],
+    "formas": [f[0] for f in formas_data.FORMAS],
+    "limites": [x[0] for x in diario_data.LIMITS],
+    "puzzles": [q[0] for q in peca_data.QUEBRA_CABECAS],
 }
 
 
 @pytest.mark.parametrize("lista,total", [("baus", 301), ("pecas", 144), ("lutas", 20), ("cogumelos", 13),
-                                         ("missoes", 39), ("trofeus", 51)])
+                                         ("missoes", 39), ("trofeus", 51), ("roxas", 16), ("formas", 5),
+                                         ("limites", 21), ("puzzles", 6)])
 def test_totais_do_jogo(lista, total):
     assert len(FONTE_DA_LISTA[lista]) == total
 
@@ -39,6 +44,79 @@ def test_cada_item_aparece_uma_vez_na_rota(lista):
     assert set(na_rota) == set(FONTE_DA_LISTA[lista])
     assert [i for i, n in na_rota.items() if n > 1] == []
     assert len(set(FONTE_DA_LISTA[lista])) == len(FONTE_DA_LISTA[lista])
+
+
+@pytest.mark.parametrize("tipo,itens,total", [
+    ("orichalcum", sintese_data.ORICHALCUM_MAIS, 7), ("receita", sintese_data.RECEITAS, 16),
+    ("summon", formas_data.SUMMONS, 4)])
+def test_so_a_rota_ja_leva_a_tudo(tipo, itens, total):
+    """Orichalcum+, receita e summon: cada um sai de uma parada só, com caixa nela."""
+    assert len(itens) == total
+    for iid, *_ in itens:
+        chave = progress.chave(tipo, iid)
+        donas = [p["id"] for p in rota.PARADAS if chave in progress.chaves_da_parada(p)]
+        assert len(donas) == 1, (iid, donas)
+        assert chave in progress.selos()
+
+
+def test_orichalcum_mais_numerado_na_ordem_da_rota():
+    caminho = [c for p in rota.PARADAS for c in progress.chaves_da_parada(p)]
+    onde = [caminho.index(progress.chave("orichalcum", o[0])) for o in sintese_data.ORICHALCUM_MAIS]
+    assert onde == sorted(onde)
+
+
+def test_cada_caixa_da_rota_mora_em_uma_parada_so():
+    todas = Counter(c for p in rota.PARADAS for c in progress.chaves_da_parada(p))
+    assert [c for c, n in todas.items() if n > 1] == []
+
+
+def test_formas_prontas_antes_das_pecas_que_pedem_o_pulo():
+    """Uma volta por mundo só funciona se a forma vier antes de quem depende dela."""
+    ordem = [p["id"] for p in rota.PARADAS]
+    da_forma = {"High Jump": "fm-valor", "Aerial Dodge": "fm-master", "Glide": "fm-final", "Quick Run": "fm-wisdom"}
+    pedidos = [(p[0], p[4], "pecas") for p in peca_data.PECAS]
+    pedidos += [(m["id"], m["exige"], "missoes") for m in missao_data.MISSOES]
+    for iid, exige, lista in pedidos:
+        if "Valor Form" in exige:
+            continue  # o pulo da própria forma já basta
+        parada = next(i for i, p in enumerate(rota.PARADAS) if iid in p[lista])
+        for habilidade, forma in da_forma.items():
+            if habilidade in exige:
+                pronta = next(i for i, p in enumerate(rota.PARADAS) if forma in p["formas"])
+                assert pronta <= parada, (iid, exige, ordem[parada])
+
+
+def test_cada_mundo_tem_uma_volta_so():
+    assert len({p["id"] for p in rota.PARADAS if p["id"].startswith("volta-")}) == 11
+    ordem = [p["id"] for p in rota.PARADAS]
+    # quatro paradas dentro de Hollow Bastion em seguida: uma viagem só
+    i = ordem.index("volta-hb")
+    assert ordem[i:i + 4] == ["volta-hb", "volta-aw", "volta-sp", "cor"]
+    assert ordem.index("copas-1") == ordem.index("volta-oc") + 1
+
+
+def test_magnega_nao_e_pedida_antes_de_luxord():
+    """No Final Mix ela só vem de Luxord, na parada tw-2."""
+    ordem = [p["id"] for p in rota.PARADAS]
+    for missao in missao_data.MISSOES:
+        if "Magnega" in missao["exige"]:
+            assert ordem.index(rota.parada_de(missao["id"])["id"]) > ordem.index("tw-2"), missao["id"]
+
+
+def test_marcas_da_versao_1_0_0_continuam():
+    antigas = {"passo:roxas-1.bau-r1", "passo:roxas-2.baus-terrace", "passo:formas.valor", "bau:tt30"}
+    novas = progress.limpar_importado(sorted(antigas))
+    assert novas == {"passo:roxas-1.bau-r1", "passo:formas.valor", "bau:tt30",
+                     "roxas:rx6", "roxas:rx7", "roxas:rx8", "roxas:rx9"}
+    assert progress.migrar(novas) == novas
+    assert {i for ids in progress.PASSO_ANTIGO.values() for i in ids} == {f"rx{n}" for n in range(3, 15)}
+
+
+def test_toda_forma_tem_lugar_para_subir():
+    assert set(formas_data.FARM) == {f[0] for f in formas_data.FORMAS}
+    for linhas in formas_data.FARM.values():
+        for comeco in ("Melhor lugar:", "Como:", "Equipe:"):
+            assert any(x.startswith(comeco) for x in linhas)
 
 
 def test_trofeus_por_tier():
@@ -113,9 +191,14 @@ def test_ids_e_chaves():
         for chave in passos + [parada["id"]]:
             assert re.fullmatch(r"[a-z0-9-]+", chave), chave
     conhecidas = set(progress.todas())
+    # apelido de baú, luta, missão e quebra-cabeça tem de apontar para item que existe
     proprias = {f"{tipo}:{i}" for tipo, chaves in progress.chaves_por_tipo().items() for i in
                 [c.split(":", 1)[1] for c in chaves if c.startswith(tipo + ":")]}
-    assert set(progress.APELIDO.values()) <= proprias <= conhecidas
+    herdadas = {v for (tipo, _i), v in progress.APELIDO.items() if tipo in ("forma", "roxas")}
+    assert set(progress.APELIDO.values()) - herdadas <= proprias <= conhecidas
+    assert len(set(progress.APELIDO.values())) == len(progress.APELIDO)
+    passos = {f"passo:{p['id']}.{pid}" for p in rota.PARADAS for pid, _t in p["passos"]}
+    assert not herdadas & passos and not set(progress.PASSO_ANTIGO) & passos
 
 
 def test_apelidos_apontam_para_a_mesma_coisa():
@@ -144,6 +227,7 @@ def test_fotos():
     assert len(set(donos)) == len(donos), "Cada item tem uma foto só"
     # número travado: foto que some da lista derruba o teste
     assert sum(bool(fotos.foto_de(i)[0]) for i in FONTE_DA_LISTA["pecas"]) == COM_FOTO
+    assert all(fotos.foto_de(b[0])[0] for b in roxas_data.BAUS_ROXAS)
     for item in fotos.EXTRAS:
         url, legenda = fotos.foto_de(item)
         assert url and legenda, item

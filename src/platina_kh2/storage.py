@@ -8,6 +8,7 @@ import os
 from pathlib import Path
 
 from .paths import guide_dir
+from .progress import migrar
 
 log = logging.getLogger(__name__)
 
@@ -37,7 +38,7 @@ def _gravar(nome: str, dados) -> bool:
 
 def load_progress() -> set[str]:
     dados = _ler("progress.json")
-    return {x for x in dados if isinstance(x, str)} if isinstance(dados, list) else set()
+    return migrar({x for x in dados if isinstance(x, str)}) if isinstance(dados, list) else set()
 
 
 def save_progress(feitos: set[str]) -> bool:
